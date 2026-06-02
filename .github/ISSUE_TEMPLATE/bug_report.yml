@@ -1,0 +1,93 @@
+name: Bug report
+description: Report a problem with cogvault so we can reproduce and fix it.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report.
+
+        cogvault is **local-first** — it never calls cloud LLM APIs and every byte
+        of your data stays on your machine. Nothing you ingest is uploaded anywhere
+        as part of using cogvault, so you can safely attach logs and command output
+        to this issue. Please skim the details you paste and **redact** anything
+        private (file paths, vault contents, proprietary code, secrets) before
+        posting — once it's in a public GitHub issue, it's public.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug, including any error messages or tracebacks.
+      placeholder: When I ran `cogvault ingest ./notes`, it crashed with ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands and actions that trigger the bug.
+      placeholder: |
+        1. Run `cogvault init`
+        2. Run `cogvault ingest ./docs`
+        3. Run `cogvault ask "..."`
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: cogvault version
+      description: Output of `cogvault version`.
+      placeholder: "0.3.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Output of `python --version` (cogvault supports 3.11 and 3.12).
+      placeholder: "3.11.9"
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor-output
+    attributes:
+      label: cogvault doctor output
+      description: Output of `cogvault doctor`. This helps us see your runner availability and environment.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched the existing issues and this bug has not already been reported.
+          required: true
+        - label: I have redacted any private or sensitive information from the logs and output above.
+          required: true

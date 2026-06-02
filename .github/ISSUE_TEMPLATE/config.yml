@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/cogvault/cogvault/discussions
+    about: Ask questions, share ideas, and get help from the community. Please use Discussions for usage questions rather than opening an issue.
+  - name: Documentation
+    url: https://github.com/cogvault/cogvault
+    about: Read the cogvault README and docs before filing an issue.
+  - name: Report a security vulnerability
+    url: https://github.com/cogvault/cogvault/security/advisories/new
+    about: Privately report security issues via GitHub Security Advisories. Do not open a public issue for security reports.

@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include pyproject.toml
+recursive-include src/cogvault/claude_code/templates *.md
+recursive-include src/cogvault/runners/schemas *.json
+recursive-include src/cogvault/dashboard/static *.html *.css *.js
+recursive-include docs *.md

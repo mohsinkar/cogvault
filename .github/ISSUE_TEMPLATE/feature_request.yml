@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest an idea or enhancement for cogvault
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to propose a feature for cogvault — a second brain that never leaves your machine.
+
+        Before submitting, please search existing issues to avoid duplicates. The more concrete the problem and proposal, the easier it is to evaluate.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What problem are you trying to solve? Describe the use case and why it matters. Focus on the need, not a specific implementation.
+      placeholder: |
+        I'm always frustrated when ...
+        Today I have to ... which means ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, command, flag, or capability you'd like to see. Concrete examples (CLI invocations, expected output, vault/graph changes) are very helpful.
+      placeholder: |
+        Add a `cogvault ...` command that ...
+        When ingesting X, cogvault should ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Local-first guardrail
+      description: cogvault is local-first by design — every byte stays on your machine. All AI work is delegated to your locally installed Claude Code / Codex CLIs (with a deterministic script runner as fallback), and ingested code is never executed (static analysis only).
+      options:
+        - label: This feature does NOT require calling a cloud LLM API directly, and does NOT require executing the code or files that are ingested.
+          required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches, workarounds, or existing features have you tried or considered? Why are they insufficient?
+      placeholder: |
+        I considered using ... but ...
+        A workaround today is ... however ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add any other context, references, mockups, related issues, or details about your environment (OS, Python 3.11/3.12, relevant COGVAULT_* env vars) that would help.
+      placeholder: Screenshots, links, logs, or environment details ...
+    validations:
+      required: false

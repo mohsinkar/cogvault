@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="96" viewBox="0 0 420 96" role="img" aria-label="cogvault">
+  <title>cogvault</title>
+  <defs>
+    <linearGradient id="cv-vault" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2933"/>
+      <stop offset="1" stop-color="#323f4b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon: a vault door with a cog as its handle -->
+  <g transform="translate(8 8)">
+    <!-- vault body -->
+    <rect x="0" y="0" width="80" height="80" rx="14" fill="url(#cv-vault)"/>
+    <!-- inner door ring -->
+    <circle cx="40" cy="40" r="29" fill="none" stroke="#3b4a59" stroke-width="3"/>
+
+    <!-- cog handle -->
+    <g fill="#62fa8c">
+      <!-- eight teeth around the hub -->
+      <g>
+        <rect x="36.5" y="9"  width="7" height="11" rx="2"/>
+        <rect x="36.5" y="60" width="7" height="11" rx="2"/>
+        <rect x="9"  y="36.5" width="11" height="7" rx="2"/>
+        <rect x="60" y="36.5" width="11" height="7" rx="2"/>
+        <rect x="36.5" y="9"  width="7" height="11" rx="2" transform="rotate(45 40 40)"/>
+        <rect x="36.5" y="60" width="7" height="11" rx="2" transform="rotate(45 40 40)"/>
+        <rect x="9"  y="36.5" width="11" height="7" rx="2" transform="rotate(45 40 40)"/>
+        <rect x="60" y="36.5" width="11" height="7" rx="2" transform="rotate(45 40 40)"/>
+      </g>
+      <!-- cog hub -->
+      <circle cx="40" cy="40" r="19"/>
+    </g>
+    <!-- bolt hole at the centre of the cog -->
+    <circle cx="40" cy="40" r="7" fill="#1f2933"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="104" y="60"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="44" font-weight="700" letter-spacing="-0.5" fill="#1f2933">cog<tspan fill="#2f9e5f">vault</tspan></text>
+</svg>

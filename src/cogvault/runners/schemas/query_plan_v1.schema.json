@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["mode", "vault_ids", "rationale"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["vector", "bm25", "hybrid", "graph", "sql", "agent"]
+    },
+    "vault_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 240
+    }
+  },
+  "additionalProperties": false
+}

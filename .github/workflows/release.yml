@@ -1,0 +1,74 @@
+# Release workflow for cogvault.
+#
+# Triggered when a version tag (vX.Y.Z) is pushed. Builds the sdist + wheel,
+# publishes to PyPI via Trusted Publishing (OIDC), and creates a GitHub Release.
+#
+# NOTE: PyPI Trusted Publishing must be configured for this project before the
+# `publish` job can succeed. On https://pypi.org configure a trusted publisher
+# for the `cogvault` project with:
+#   - Owner / repository: cogvault/cogvault
+#   - Workflow filename:   release.yml
+#   - Environment name:    pypi
+# No API token or password is stored anywhere; authentication is via OIDC.
+
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build backend
+        run: python -m pip install build
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI and create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # id-token: write is required for PyPI Trusted Publishing (OIDC).
+      id-token: write
+      # contents: write is required to create the GitHub Release.
+      contents: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI (Trusted Publishing / OIDC)
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

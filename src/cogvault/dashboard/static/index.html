@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cogvault dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css" />
+  <!--
+    Cytoscape.js 3.30.4 -- vanilla JS graph renderer, no build step. We omit
+    the integrity attribute because the canonical SRI hash isn't published on
+    unpkg's HTML and computing it locally would require network access.
+    Security-conscious users can pin one themselves.
+  -->
+  <script defer src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">cog</span><span class="brand-name">vault</span>
+      <span class="version-badge" id="version-badge">v?.?.?</span>
+    </div>
+    <div class="topbar-meta">
+      <span class="doctor-pill" id="doctor-pill" title="click to scroll to doctor panel">DOCTOR: ?</span>
+      <span class="refreshed" id="refreshed">refreshed --:--:--</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="vaults-panel">
+      <div class="panel-header">
+        <h2>VAULTS</h2>
+        <span class="panel-count" id="vaults-count">0</span>
+      </div>
+      <div class="vault-grid" id="vault-grid">
+        <div class="empty">no vaults yet</div>
+      </div>
+    </section>
+
+    <!-- Vault detail drawer (shown when a card is clicked) -->
+    <section class="panel hidden" id="vault-drawer">
+      <div class="panel-header drawer-header">
+        <div class="drawer-title">
+          <span class="drawer-label">VAULT</span>
+          <span class="drawer-name" id="drawer-name">--</span>
+        </div>
+        <div class="drawer-tabs">
+          <button class="tab active" data-tab="entities" id="tab-entities">ENTITIES</button>
+          <button class="tab" data-tab="graph" id="tab-graph">GRAPH</button>
+          <button class="tab" data-tab="query" id="tab-query">QUERY</button>
+          <button class="drawer-close" id="drawer-close" title="close drawer">x</button>
+        </div>
+      </div>
+
+      <!-- ENTITIES tab -->
+      <div class="tab-pane active" id="pane-entities">
+        <div class="entities-toolbar">
+          <select id="ent-kind" class="control">
+            <option value="">all kinds</option>
+          </select>
+          <input id="ent-search" type="text" class="control" placeholder="search canonical or alias..." />
+          <span class="entities-meta" id="ent-meta">--</span>
+          <div class="pager">
+            <button id="ent-prev" class="control control-btn">prev</button>
+            <span id="ent-page">page 1 of 1</span>
+            <button id="ent-next" class="control control-btn">next</button>
+          </div>
+        </div>
+        <div class="entities-table-wrap">
+          <table class="entities-table" id="entities-table">
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>kind</th>
+                <th>canonical</th>
+                <th>aliases</th>
+                <th>degree</th>
+              </tr>
+            </thead>
+            <tbody id="ent-tbody">
+              <tr><td colspan="5" class="empty">select a vault to load entities</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GRAPH tab -->
+      <div class="tab-pane" id="pane-graph">
+        <div class="graph-toolbar">
+          <label class="ctrl-label">layout
+            <select id="graph-layout" class="control">
+              <option value="cose">cose (force)</option>
+              <option value="concentric">concentric</option>
+              <option value="circle">circle</option>
+              <option value="breadthfirst">breadthfirst</option>
+              <option value="grid">grid</option>
+            </select>
+          </label>
+          <label class="ctrl-label">cap
+            <input id="graph-cap" type="number" min="20" max="1000" step="20" value="200" class="control control-num" />
+          </label>
+          <span id="graph-kinds-chips" class="kinds-chips"></span>
+          <span id="graph-stats" class="graph-stats">--</span>
+        </div>
+        <div id="graph-warning" class="graph-warning hidden"></div>
+        <div id="cy" class="cy-canvas"></div>
+      </div>
+
+      <!-- QUERY tab -->
+      <div class="tab-pane" id="pane-query">
+        <div class="query-toolbar">
+          <input id="q-input" type="text" class="control control-wide" placeholder="ask anything..." />
+          <select id="q-mode" class="control">
+            <option value="hybrid">hybrid</option>
+            <option value="fts">fts</option>
+            <option value="vector">vector</option>
+            <option value="graph">graph</option>
+          </select>
+          <select id="q-k" class="control">
+            <option value="5">k=5</option>
+            <option value="10" selected>k=10</option>
+            <option value="20">k=20</option>
+          </select>
+          <button id="q-submit" class="control control-btn primary">run</button>
+        </div>
+        <div id="q-meta" class="query-meta"></div>
+        <div id="q-results" class="query-results">
+          <div class="empty">enter a question and press run</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="jobs-panel">
+      <div class="panel-header">
+        <h2>JOBS</h2>
+        <span class="panel-count" id="jobs-count">0</span>
+      </div>
+      <div class="jobs-table-wrap">
+        <table class="jobs-table" id="jobs-table">
+          <thead>
+            <tr>
+              <th>state</th>
+              <th>kind</th>
+              <th>id</th>
+              <th>progress</th>
+              <th>updated</th>
+              <th>last event</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody">
+            <tr><td colspan="6" class="empty">no jobs found</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="doctor-panel">
+      <div class="panel-header">
+        <h2>DOCTOR</h2>
+        <span class="panel-count" id="doctor-count">0</span>
+      </div>
+      <div class="doctor-grid" id="doctor-grid">
+        <div class="empty">loading checks...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sliding side panel for entity evidence (used by both ENTITIES + GRAPH tabs) -->
+  <aside class="side-panel hidden" id="side-panel">
+    <div class="side-panel-head">
+      <div>
+        <div class="side-panel-kind" id="sp-kind">--</div>
+        <div class="side-panel-canonical" id="sp-canonical">--</div>
+      </div>
+      <button class="drawer-close" id="sp-close" title="close">x</button>
+    </div>
+    <div class="side-panel-body">
+      <div class="side-section">
+        <div class="side-section-title">aliases</div>
+        <div id="sp-aliases" class="side-aliases">--</div>
+      </div>
+      <div class="side-section">
+        <div class="side-section-title">edges (<span id="sp-edges-count">0</span>)</div>
+        <div id="sp-edges" class="side-edges"></div>
+      </div>
+      <div class="side-section">
+        <div class="side-section-title">evidence chunks (<span id="sp-chunks-count">0</span>)</div>
+        <div id="sp-chunks" class="side-chunks"></div>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="footbar">
+    <span id="footer-version">cogvault v?.?.?</span>
+    <span>auto-refreshing every 3s</span>
+    <span id="uptime">uptime 0s</span>
+  </footer>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
