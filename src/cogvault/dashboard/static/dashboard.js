@@ -504,7 +504,7 @@ async function loadGraph() {
     return;
   }
   if (typeof window.cytoscape === "undefined") {
-    cyDiv.innerHTML = `<div class="cy-empty">cytoscape.js failed to load (CDN blocked?)</div>`;
+    cyDiv.innerHTML = `<div class="cy-empty">graph renderer unavailable — vendored asset static/cytoscape.min.js failed to load</div>`;
     return;
   }
   cyDiv.innerHTML = "";
