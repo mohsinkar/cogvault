@@ -91,14 +91,14 @@ cogvault is not on PyPI yet, so install from source. The quickest path is
 `pipx` straight from GitHub:
 
 ```bash
-pipx install "cogvault[ingest] @ git+https://github.com/cogvault/cogvault.git"
+pipx install "cogvault[ingest] @ git+https://github.com/mohsinkar/cogvault.git"
 cogvault init
 ```
 
 Or clone and install editable (handy for hacking on it):
 
 ```bash
-git clone https://github.com/cogvault/cogvault.git
+git clone https://github.com/mohsinkar/cogvault.git
 cd cogvault
 pip install -e ".[ingest]"
 cogvault init
@@ -259,8 +259,10 @@ A dark, cockpit-style **read-only** UI: live vault counts, job progress,
 a per-vault entity browser (kind filter + search), a query runner
 (FTS / vector / hybrid / graph), a Cytoscape.js knowledge-graph canvas with
 click-through to evidence, and doctor health at a glance. It binds to
-`127.0.0.1` only — nothing is exposed to your network — and **all mutations go
-through the CLI or slash commands**, never the UI.
+`127.0.0.1` only by default — nothing is exposed to your network unless you
+explicitly pass `--allow-remote` — and **all mutations go through the CLI or
+slash commands**, never the UI. The Cytoscape renderer is vendored locally, so
+the dashboard makes zero third-party network requests.
 
 > The screenshots below are live captures of the dashboard running against the
 > bundled [`examples/sample-vault`](examples/sample-vault) demo data (8 sources,

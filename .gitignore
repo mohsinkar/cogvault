@@ -18,3 +18,9 @@ htmlcov/
 # Local cogvault data accidentally created in-tree (per-vault dot-dir)
 .cogvault/
 **/.cogvault/
+
+# Local scratch: one-off analysis/orchestration workflow (absolute local paths)
+.cogvault-analysis-workflow.mjs
+
+# Generated synthetic test corpus (not part of the shipped examples)
+examples/test-corpus/

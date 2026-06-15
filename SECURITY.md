@@ -31,9 +31,11 @@ cogvault is engineered so that your data stays on your machine.
   dashboard` binds to `127.0.0.1` (loopback) by default and only serves read-only views
   of your vault; it has no built-in authentication. Binding it to a non-loopback host
   (e.g. `--host 0.0.0.0`) exposes your vault contents — entities, graph, evidence text,
-  and retrieval queries — to anyone on the network. Only do so on a trusted network or
-  behind your own authenticating proxy. Binding to a non-loopback address requires a
-  token.
+  and retrieval queries — to anyone on the network, so it is **refused unless you pass
+  the explicit `--allow-remote` flag**, and even then a bearer token is required. Only
+  expose it on a trusted network or behind your own authenticating proxy. The dashboard
+  also sends a strict Content-Security-Policy and vendors all JavaScript locally, so it
+  makes no third-party network requests.
 
 These properties are guardrails of the engine itself. If you find a way to make
 cogvault violate any of them — exfiltrate data, make an unexpected network call, or
@@ -57,7 +59,7 @@ details in public discussions.**
 
 Report vulnerabilities privately through GitHub Security Advisories:
 
-> https://github.com/cogvault/cogvault/security/advisories/new
+> https://github.com/mohsinkar/cogvault/security/advisories/new
 
 This opens a private advisory visible only to you and the maintainers. There is no
 security email address — GitHub is the only intended reporting channel.

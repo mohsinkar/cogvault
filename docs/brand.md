@@ -76,4 +76,4 @@ The final logo asset is **pending**. When chosen, it will ship as:
 
 ---
 
-*cogvault · v0.3.0 · MIT · author Mohsin Karim · https://github.com/cogvault/cogvault*
+*cogvault · v0.3.0 · MIT · author Mohsin Karim · https://github.com/mohsinkar/cogvault*

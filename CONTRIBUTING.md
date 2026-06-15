@@ -14,7 +14,7 @@ delegated to your locally installed `claude` / `codex` CLIs, with a deterministi
 script runner as fallback. cogvault never calls cloud LLM APIs and never executes
 the code you ingest.
 
-- Repo: https://github.com/cogvault/cogvault
+- Repo: https://github.com/mohsinkar/cogvault
 - License: MIT
 - Python: 3.11 and 3.12
 
@@ -23,7 +23,7 @@ the code you ingest.
 ## Dev setup
 
 ```bash
-git clone https://github.com/cogvault/cogvault
+git clone https://github.com/mohsinkar/cogvault
 cd cogvault
 
 py -3.11 -m venv .venv
@@ -182,7 +182,7 @@ e.g. `feat: add edge_inferrer persona`, `fix: bound runner timeout`,
 ## Security
 
 Please report vulnerabilities privately via GitHub
-[Security Advisories](https://github.com/cogvault/cogvault/security/advisories/new)
+[Security Advisories](https://github.com/mohsinkar/cogvault/security/advisories/new)
 — **do not** open a public GitHub Issue or post exploit details publicly until a
 fix is available. See [SECURITY.md](SECURITY.md) for the full reporting process
 and response expectations; it is the single source of truth for security reports.

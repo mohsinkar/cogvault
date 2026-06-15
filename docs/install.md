@@ -8,8 +8,11 @@ its public surface.
 
 ## pipx (recommended)
 
+> cogvault is **not on PyPI yet** — install from source for now. Once the
+> first release lands, `pipx install "cogvault[ingest]"` will work.
+
 ```
-pipx install cogvault
+pipx install "cogvault[ingest] @ git+https://github.com/mohsinkar/cogvault.git"
 ```
 
 `pipx` keeps cogvault isolated in its own venv so its dependencies
@@ -21,15 +24,18 @@ python -m pip install --user pipx
 python -m pipx ensurepath
 ```
 
-Then re-open your shell and `pipx install cogvault`.
+Then re-open your shell and run the source-install command above.
 
 ## Direct pip (not recommended)
 
 ```
-python -m pip install cogvault
+git clone https://github.com/mohsinkar/cogvault.git
+cd cogvault
+python -m pip install -e ".[ingest]"
 ```
 
-Works, but you'll be on the hook for venv hygiene.
+Works, but you'll be on the hook for venv hygiene. Once cogvault is on
+PyPI, `python -m pip install "cogvault[ingest]"` will install the release.
 
 ## Optional CLIs
 

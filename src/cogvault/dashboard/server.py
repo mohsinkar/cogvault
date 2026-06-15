@@ -57,7 +57,16 @@ class Handler(BaseHTTPRequestHandler):
         """
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
-        self.send_header("Content-Security-Policy", "frame-ancestors 'none'")
+        # Strict CSP: all assets (incl. the vendored Cytoscape) are same-origin,
+        # so script-src 'self' blocks inline + third-party JS. style-src allows
+        # 'unsafe-inline' only because the UI sets element.style at runtime.
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+            "connect-src 'self'; base-uri 'none'; form-action 'none'; "
+            "frame-ancestors 'none'",
+        )
         self.send_header("Referrer-Policy", "no-referrer")
 
     def _json(self, code: int, body) -> None:

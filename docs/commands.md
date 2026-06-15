@@ -76,7 +76,7 @@ cogvault build-graph --vault <name>
 Run a single query and dump the ranked chunks (no LLM answerer).
 
 ```
-cogvault query "search string" --vault <name> [--mode hybrid|vector|fts] [-k 12]
+cogvault query "search string" --vault <name> [--mode hybrid|vector|fts|graph] [-k 12]
 ```
 
 ## answer
@@ -102,7 +102,7 @@ cogvault forget SOURCE_PATH --vault <name> [--hard]
 Re-derive an index without re-ingesting source files.
 
 ```
-cogvault reindex --vault <name> --scope fts|graph|entities|vectors|all [--script-only]
+cogvault reindex --vault <name> --scope fts|graph|entities|vectors|all [--script-only] [--no-download]
 ```
 
 ## dedupe
@@ -129,7 +129,7 @@ cogvault jobs cancel <job_id>            # writes cancel.flag; cooperative
 Run the 11 health checks.
 
 ```
-cogvault doctor [--vault <name>] [--fix] [--quick]
+cogvault doctor [--fix]   # --vault and --quick are reserved (accepted, not yet active)
 ```
 
 `--fix` runs the registered fixers for failing checks (brain home

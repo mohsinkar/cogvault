@@ -2,9 +2,12 @@
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.version]
+path = "src/cogvault/version.py"
+
 [project]
 name = "cogvault"
-version = "0.3.0"
+dynamic = ["version"]
 requires-python = ">=3.11"
 description = "Local-first, Claude-Code-native second brain: ingest, cite, and query your knowledge — your data never leaves your machine."
 readme = "README.md"
@@ -58,10 +61,10 @@ ingest = [
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-xdist>=3", "build>=1.2", "ruff>=0.6"]
 
 [project.urls]
-Homepage = "https://github.com/cogvault/cogvault"
-Repository = "https://github.com/cogvault/cogvault"
-Issues = "https://github.com/cogvault/cogvault/issues"
-Changelog = "https://github.com/cogvault/cogvault/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/mohsinkar/cogvault"
+Repository = "https://github.com/mohsinkar/cogvault"
+Issues = "https://github.com/mohsinkar/cogvault/issues"
+Changelog = "https://github.com/mohsinkar/cogvault/blob/main/CHANGELOG.md"
 
 [project.scripts]
 cogvault = "cogvault.__main__:app"

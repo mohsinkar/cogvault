@@ -54,5 +54,5 @@ bi-temporal SQLite model, and the full test suite all carry over intact
   code), runner pool (`claude` > `codex` > deterministic script runner) with
   availability checks, timeouts, retries, and structured-output mode.
 
-[Unreleased]: https://github.com/cogvault/cogvault/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/cogvault/cogvault/releases/tag/v0.3.0
+[Unreleased]: https://github.com/mohsinkar/cogvault/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mohsinkar/cogvault/releases/tag/v0.3.0

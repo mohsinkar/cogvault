@@ -28,12 +28,31 @@ def dashboard(
     no_browser: bool = typer.Option(
         False, "--no-browser", help="don't auto-open the system browser"
     ),
+    allow_remote: bool = typer.Option(
+        False,
+        "--allow-remote",
+        help=(
+            "permit binding to a non-loopback host (exposes ALL vault contents "
+            "to the network). Required for any --host that is not loopback."
+        ),
+    ),
 ) -> None:
     """Start the read-only dashboard server. Ctrl-C to stop."""
-    # Loopback binds keep the fully-open local UX (no token). Non-loopback
-    # binds expose the vault on the network, so we require a bearer token,
-    # auto-generating one if the operator didn't supply it.
+    # The dashboard binds to 127.0.0.1 only by default. A non-loopback host
+    # exposes the whole vault on the network, so it is refused unless the
+    # operator explicitly opts in with --allow-remote; even then a bearer
+    # token is required (auto-generated if not supplied).
     loopback = is_loopback(host)
+    if not loopback and not allow_remote:
+        typer.echo(
+            f"cogvault dashboard: refusing to bind non-loopback host {host!r} "
+            "without --allow-remote.\n"
+            "  By default the dashboard binds to 127.0.0.1 only, so nothing is "
+            "exposed to your network.\n"
+            "  Re-run with --allow-remote to expose the vault on purpose (a "
+            "bearer token will be required)."
+        )
+        raise typer.Exit(code=2)
     auth_token = (token or "").strip() or None
     if not loopback and auth_token is None:
         auth_token = secrets.token_urlsafe(32)

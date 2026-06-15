@@ -6,12 +6,13 @@
   <title>cogvault dashboard</title>
   <link rel="stylesheet" href="/dashboard.css" />
   <!--
-    Cytoscape.js 3.30.4 -- vanilla JS graph renderer, no build step. We omit
-    the integrity attribute because the canonical SRI hash isn't published on
-    unpkg's HTML and computing it locally would require network access.
-    Security-conscious users can pin one themselves.
+    Cytoscape.js 3.30.4 -- vanilla JS graph renderer, no build step. Vendored
+    locally (static/cytoscape.min.js) so the dashboard makes ZERO third-party
+    network requests: every byte stays on your machine, matching the privacy
+    promise. The server sends a strict Content-Security-Policy (script-src
+    'self'), so only same-origin scripts can run.
   -->
-  <script defer src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+  <script defer src="/cytoscape.min.js"></script>
 </head>
 <body>
   <header class="topbar">

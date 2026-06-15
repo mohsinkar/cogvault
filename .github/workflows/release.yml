@@ -6,7 +6,7 @@
 # NOTE: PyPI Trusted Publishing must be configured for this project before the
 # `publish` job can succeed. On https://pypi.org configure a trusted publisher
 # for the `cogvault` project with:
-#   - Owner / repository: cogvault/cogvault
+#   - Owner / repository: mohsinkar/cogvault
 #   - Workflow filename:   release.yml
 #   - Environment name:    pypi
 # No API token or password is stored anywhere; authentication is via OIDC.
